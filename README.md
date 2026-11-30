@@ -17,7 +17,7 @@ export OPENAI_MODEL=gpt-5.4-mini
 python -m streamlit run week1/app.py --server.address 127.0.0.1
 ```
 
-打开 http://localhost:8501，点击“运行 Agent”。远程 VS Code 用户需转发 8501 端口。Key 保存在当前终端环境变量中，输入时不回显；新开终端需重新设置。API 调用会产生用量。
+打开 [http://localhost:8501](http://localhost:8501)，点击“运行 Agent”。远程 VS Code 用户需转发 8501 端口。Key 保存在当前终端环境变量中，输入时不回显；新开终端需重新设置。API 调用会产生用量。
 
 也可以参考 [配置模板](week1/.env.example) 在本地创建 `week1/.env`，现有环境变量优先于该文件。遇到 401 时检查终端是否残留旧 Key。密钥和虚拟环境已加入忽略规则，不能提交到 GitHub。
 
