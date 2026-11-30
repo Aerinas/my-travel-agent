@@ -33,6 +33,8 @@ with st.sidebar:
     selected = st.multiselect("启用工具", options=[tool.name for tool in tools], default=[tool.name for tool in tools])
     if not tools:
         st.info("尚未注册工具，可先测试解析与行程生成。")
+    if "search_trains" in selected:
+        st.info("火车工具读取本地配置表，车次、票价和余票均为虚构演示数据。")
     st.caption("每次点击运行均发起独立请求，并产生 API 用量。")
     if st.button("清空结果"):
         st.session_state.pop("result", None)

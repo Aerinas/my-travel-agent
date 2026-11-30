@@ -27,15 +27,19 @@ python -m streamlit run week1/app.py --server.address 127.0.0.1
 
 检查：目的地为杭州、出发地为上海、天数为 3、人数为 2、预算为 3000，并返回连续三天的行程。模型结果存在不确定性，需要查看解析字段与行程验证结果。
 
-目前工具列表为空，工具由你自己准备并在 [user_tools.py](week1/user_tools.py) 注册。没有查询工具时，输出只能作为未实时核实的旅行建议，不能用于验证真实票价。
+已注册本地 CSV 火车查询演示工具，车次、票价和余票全部虚构。用“2026-12-10 从上海去杭州玩三天，两个人，请先查火车票价和余票，再安排每天行程并注明演示数据”测试完整调用。表格配置与执行过程见 [火车工具说明](docs/train-tool-demo.md)。其他工具仍由你准备并在 [user_tools.py](week1/user_tools.py) 注册。
 
 ## 代码与学习
+
+工具集中在 [travel_agent/tools/](week1/travel_agent/tools/)：通用定义是 [base.py](week1/travel_agent/tools/base.py)，火车查询函数、描述和参数 Schema 在 [train.py](week1/travel_agent/tools/train.py)，统一注册入口是 [user_tools.py](week1/user_tools.py)。新增业务工具时增加独立模块，并在注册入口启用。
 
 - [Prompt](week1/travel_agent/prompts.py)：解析规则、工具选择和行程输出要求。
 - [输入结构与校验](week1/travel_agent/models.py)：字段类型和缺失值处理。
 - [Agent 循环](week1/travel_agent/agent.py)：执行工具、回传观察结果、校验行程、限制轮数。
 - [OpenAI 适配器](week1/travel_agent/openai_model.py)：Responses API 的 JSON 模式。
 - [Agent 基础复习](docs/agent-basics.md)：Prompt、Schema、上下文、工具调用与 ReAct。
+- [源码阅读指南](docs/source-reading-guide.md)：推荐阅读顺序、执行流程、数据结构及测试追踪。
+- [复习题库](docs/review-questions.md)：15 道分类题目、折叠答案与回看记录。
 - [详细接入说明](week1/README.md)。
 
 当前使用自定义 JSON `tool_call` 协议，不是 OpenAI 原生 function calling；JSON 模式不保证字段满足 Schema，工具参数具体校验由工具实现负责。

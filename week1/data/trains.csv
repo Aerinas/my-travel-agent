@@ -1,0 +1,7 @@
+date,train_number,origin_city,origin_station,destination_city,destination_station,departure_time,arrival_time,duration_minutes,seat_type,price,currency,remaining_tickets
+2026-12-10,DEMO-G101,上海,上海虹桥,杭州,杭州东,08:00,09:00,60,二等座,73.00,CNY,20
+2026-12-10,DEMO-G103,上海,上海虹桥,杭州,杭州东,10:00,11:10,70,二等座,68.50,CNY,0
+2026-12-10,DEMO-G105,上海,上海南,杭州,杭州东,14:00,15:20,80,二等座,65.00,CNY,8
+2026-12-11,DEMO-G107,上海,上海虹桥,杭州,杭州东,09:00,10:00,60,二等座,75.00,CNY,12
+2026-12-12,DEMO-G102,杭州,杭州东,上海,上海虹桥,16:00,17:00,60,二等座,73.00,CNY,15
+2026-12-10,DEMO-G201,上海,上海虹桥,南京,南京南,08:30,10:00,90,二等座,135.00,CNY,10
