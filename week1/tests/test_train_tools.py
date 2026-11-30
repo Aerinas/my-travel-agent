@@ -86,22 +86,5 @@ class TrainToolTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "列名"):
                     search_trains("上海", "杭州", "2026-12-10")
 
-    def test_registered_tool_executes_and_result_reaches_next_model_call(self):
-        model = Mock(side_effect=[
-            {"departure": "上海", "destination": "杭州", "days": 1, "start_date": "2026-12-10"},
-            {"type": "tool_call", "name": "search_trains", "arguments": {
-                "origin": "上海", "destination": "杭州", "date": "2026-12-10",
-            }},
-            {"type": "final", "itinerary": [{"day": 1, "activities": ["游览西湖"]}],
-             "summary": "演示票价73元，有20张余票。", "assumptions": ["全部为演示数据"]},
-        ])
-        result = TravelAgent(model, get_tools()).run("2026-12-10从上海去杭州一天，请先查询火车。")
-        self.assertEqual(result.status, "completed")
-        self.assertTrue(result.tool_calls[0]["ok"])
-        observation = json.loads(model.call_args_list[-1].args[0][-1]["content"])["tool_result"]
-        self.assertEqual(observation["result"]["count"], 3)
-        self.assertTrue(observation["result"]["is_demo"])
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_both_tools_are_registered(self):
+        self.assertEqual([tool.name for tool in get_tools()], ["search_trains", "search_flights"])

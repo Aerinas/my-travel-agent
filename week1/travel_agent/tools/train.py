@@ -3,7 +3,7 @@
 import csv
 import math
 import re
-from datetime import date as calendar_date
+from datetime import date as calendar_date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -49,6 +49,14 @@ def _read_trains() -> list[dict[str, Any]]:
                     raise ValueError("票价必须为有限的非负数")
                 if row["remaining_tickets"] < 0 or row["duration_minutes"] <= 0:
                     raise ValueError("余票不能为负数，时长必须大于 0")
+                if row["currency"] != "CNY":
+                    raise ValueError("演示比较只支持CNY")
+                departure = datetime.fromisoformat(f"{row['date']}T{row['departure_time']}")
+                arrival = departure + timedelta(minutes=row["duration_minutes"])
+                if arrival.strftime("%H:%M") != row["arrival_time"]:
+                    raise ValueError("到达时间与出发时间、时长不一致")
+                row["departure_datetime"] = departure.isoformat(timespec="minutes")
+                row["arrival_datetime"] = arrival.isoformat(timespec="minutes")
                 row["available"] = row["remaining_tickets"] > 0
                 trains.append(row)
             except ValueError as error:

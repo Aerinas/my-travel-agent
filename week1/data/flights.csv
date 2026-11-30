@@ -1,0 +1,5 @@
+date,flight_number,origin_city,origin_airport,destination_city,destination_airport,departure_time,duration_minutes,price,currency,remaining_tickets
+2026-12-10,DEMO-MU501,上海,上海虹桥机场,北京,北京首都机场,08:00,135,480,CNY,6
+2026-12-10,DEMO-CA503,上海,上海浦东机场,北京,北京大兴机场,10:30,120,430,CNY,5
+2026-12-10,DEMO-HU505,上海,上海虹桥机场,北京,北京首都机场,07:30,130,390,CNY,0
+2026-12-10,DEMO-MU507,上海,上海浦东机场,北京,北京大兴机场,23:30,120,350,CNY,3
